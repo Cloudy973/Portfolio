@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700;800;900&display=swap');
+
+:root {
+  /* === 食来运转 · 配色（保留旧变量名以兼容各页面） === */
+  --pink: #f9a8d4;
+  --pink-deep: #f47abd;
+  --lavender: #a78bfa;
+  --sky: #67e8f9;
+  --butter: #fde68a;
+  --butter-deep: #fcd34d;
+  --mint: #a7f3d0;
+  --cream: #fff7ed;
+  --ink: #57534e;
+  --ink-soft: #78716c;
+  --line: #fbcfe8;
+  --card-bg: #fff;
+  --danger: #ef4444;
+  --ok: #22c55e;
+
+  /* === 可爱极简 · 柔和阴影 === */
+  --shadow-soft: 0 4px 12px rgba(249,168,212,0.18);
+  --shadow-soft-hover: 0 8px 24px rgba(249,168,212,0.28);
+  /* 兼容旧变量名（改值为柔和） */
+  --shadow-lg: 0 8px 24px rgba(249,168,212,0.28);
+  --shadow-md: 0 4px 12px rgba(249,168,212,0.18);
+  --shadow-sm: 0 2px 8px rgba(249,168,212,0.14);
+  --shadow-xl: 0 12px 32px rgba(249,168,212,0.32);
+
+  /* 旧硬边变量改为柔和描边（兼容 scoped 引用） */
+  --border: 1px solid #fbcfe8;
+  --border-sm: 1px solid #fbcfe8;
+  --border-xs: 1px solid #fbcfe8;
+
+  /* 签名弹跳曲线 */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  font-family: 'Nunito', 'Segoe UI', 'PingFang SC', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; padding: 0; min-height: 100vh; }
+body { background: var(--cream); }
+button, a, input, textarea, select { font: inherit; color: inherit; }
+
+/* ============= 页面容器 ============= */
+.app-shell { min-height: 100vh; }
+.page { max-width: 960px; margin: 0 auto; padding: 24px 24px 96px; }
+.page-inner { padding-top: 24px; min-height: 70vh; }
+.page-title { font-size: 26px; font-weight: 700; margin: 0; letter-spacing: -0.01em; line-height: 1.35; }
+.page-sub { color: var(--ink-soft); margin: 0 0 28px; font-size: 15px; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; color: var(--pink-deep); font-weight: 700; }
+
+/* ============= 返回按钮（左上角，可爱极简） ============= */
+.back-bar {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 24px;
+}
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 18px;
+  border: 1px solid #fbcfe8; border-radius: 999px;
+  background: #fff; color: var(--ink);
+  font-size: 13px; font-weight: 700;
+  text-decoration: none; cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform .2s var(--ease-bounce), box-shadow .2s ease;
+}
+.back-btn:hover { background: var(--pink); color: #fff; transform: scale(1.05); box-shadow: var(--shadow-soft-hover); }
+.back-btn:active { transform: scale(0.95); }
+
+/* ============= 图片占位 ============= */
+.food-img, .food-img-sm { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ============= 可爱极简按钮（Bouncy Button） ============= */
+.btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: transform .2s var(--ease-bounce), box-shadow .2s ease, background .2s ease;
+  user-select: none;
+  text-decoration: none;
+  box-shadow: var(--shadow-soft);
+}
+.btn-pink { background: var(--pink); color: #fff; }
+.btn-pink:hover { background: var(--pink-deep); transform: scale(1.05); box-shadow: var(--shadow-soft-hover); }
+.btn-pink:active { transform: scale(0.95); }
+
+.btn-yellow { background: var(--butter); color: var(--ink); }
+.btn-yellow:hover { background: var(--butter-deep); transform: scale(1.05); box-shadow: var(--shadow-soft-hover); }
+.btn-yellow:active { transform: scale(0.95); }
+
+.btn-lavender { background: var(--lavender); color: #fff; }
+.btn-lavender:hover { transform: scale(1.05); box-shadow: var(--shadow-soft-hover); }
+.btn-lavender:active { transform: scale(0.95); }
+
+.btn-sky { background: var(--sky); color: var(--ink); }
+.btn-sky:hover { transform: scale(1.05); box-shadow: var(--shadow-soft-hover); }
+.btn-sky:active { transform: scale(0.95); }
+
+.btn-ghost { background: #fff; color: var(--ink); border: 1px solid #fbcfe8; }
+.btn-ghost:hover { background: #fff5fa; transform: scale(1.05); box-shadow: var(--shadow-soft-hover); }
+.btn-ghost:active { transform: scale(0.95); }
+
+.btn-sm { padding: 9px 18px; font-size: 14px; }
+.btn-danger { background: #fecaca; color: var(--ink); }
+.btn-danger:hover { background: var(--danger); color: #fff; transform: scale(1.05); }
+.btn-danger:active { transform: scale(0.95); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; box-shadow: var(--shadow-sm); }
+
+/* 按钮装饰圆点/方块（保留，柔和化） */
+.btn-decor::before,
+.btn-decor::after { content: ''; position: absolute; pointer-events: none; }
+.btn-decor::before {
+  top: -8px; right: -8px; width: 20px; height: 20px;
+  background: var(--lavender); border: 2px solid #fff; border-radius: 50%;
+  transition: transform .2s var(--ease-bounce);
+}
+.btn-decor::after {
+  bottom: -6px; left: -6px; width: 14px; height: 14px;
+  background: var(--sky); border: 2px solid #fff; border-radius: 50%;
+  transition: all .2s var(--ease-bounce);
+}
+.btn-decor:hover::before { transform: scale(1.25); }
+.btn-decor:hover::after { transform: translateX(-6px) rotate(45deg); }
+
+/* === 保留类：新野兽派硬边按钮（仅"开始抽取"使用） === */
+.btn-neobrutal {
+  padding: 12px 26px;
+  border: 4px solid var(--ink);
+  border-radius: 0;
+  background: var(--pink);
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: all .15s ease-out;
+}
+.btn-neobrutal:hover {
+  background: var(--pink-deep);
+  box-shadow: 8px 8px 0 var(--ink);
+  transform: translateY(-2px) rotate(-1deg);
+}
+.btn-neobrutal:active { transform: translate(6px,6px); box-shadow: none; }
+
+/* ============= 卡片（Soft Card） ============= */
+.card {
+  background: var(--card-bg);
+  border: 1px solid #fbcfe8;
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  padding: 24px;
+  transition: transform .2s var(--ease-bounce), box-shadow .2s ease;
+}
+.card:hover { box-shadow: var(--shadow-soft-hover); transform: translateY(-4px); }
+.card-pink { background: #fff5fa; }
+.card-yellow { background: #fffbeb; }
+.card-lavender { background: #f5f3ff; }
+
+/* ============= 输入框（Pill Input） ============= */
+.input, .textarea, .select {
+  width: 100%;
+  padding: 12px 20px;
+  border: 1px solid #fbcfe8;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.input::placeholder, .textarea::placeholder { color: rgba(249,168,212,0.7); }
+.input:focus, .textarea:focus, .select:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(249,168,212,0.2);
+}
+.textarea { resize: vertical; min-height: 96px; font-family: inherit; border-radius: 20px; }
+.field { display: block; margin-bottom: 18px; }
+.field-label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 8px; letter-spacing: .04em; }
+
+/* ============= Tag / Pill（Pastel Chip） ============= */
+.pill {
+  display: inline-flex; align-items: center;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(249,168,212,0.15);
+  font-size: 13px; font-weight: 500;
+  color: var(--pink-deep);
+  letter-spacing: .02em;
+}
+.pill-pink { background: rgba(249,168,212,0.18); color: var(--pink-deep); }
+.pill-yellow { background: rgba(253,230,138,0.35); color: #92400e; }
+.pill-lavender { background: rgba(167,139,250,0.18); color: #6d28d9; }
+.pill-sky { background: rgba(103,232,249,0.3); color: #0e7490; }
+.pill-mint { background: rgba(167,243,208,0.35); color: #065f46; }
+
+/* ============= 网格 ============= */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+/* ============= 空状态 / 加载 ============= */
+.empty, .loading {
+  text-align: center;
+  padding: 64px 20px;
+  color: var(--ink-soft);
+}
+.empty-icon { font-size: 56px; margin-bottom: 12px; color: var(--pink); }
+
+/* ============= 表格（Admin，柔和圆角） ============= */
+.bs-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border: 1px solid #fbcfe8;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+.bs-table th, .bs-table td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid #fce7f3;
+  font-size: 14px;
+}
+.bs-table thead th {
+  background: rgba(249,168,212,0.14);
+  color: var(--pink-deep);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .04em;
+}
+.bs-table tbody tr:last-child td { border-bottom: none; }
+.bs-table tbody tr:hover td { background: rgba(249,168,212,0.06); }
+
+/* Admin 表格操作列：统一按钮组间距与横向滚动，避免按钮相互压住或撑出表格 */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 20px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.table-scroll > .bs-table { width: max-content; min-width: 100%; table-layout: auto; }
+.table-scroll .bs-table th, .table-scroll .bs-table td { min-width: 96px; }
+.table-scroll .bs-table .col-actions { min-width: max-content; }
+.bs-table th:first-child,
+.bs-table td:first-child { width: 84px; white-space: nowrap; }
+
+/* 操作列随整张表格一起横向滚动，确保不会盖住其他列 */
+.bs-table .col-actions {
+  width: auto;
+  white-space: nowrap;
+}
+
+.row-actions { display: flex; align-items: center; gap: 8px; }
+.row-actions .btn { flex: none; }
+.bs-table .btn-sm { height: 36px; padding: 0 14px; font-size: 13px; }
+
+@media (max-width: 1100px) {
+  .bs-table th, .bs-table td { padding: 12px 12px; }
+  .bs-table .btn-sm { padding: 0 10px; font-size: 12px; }
+  .row-actions { gap: 6px; }
+}
+
+/* ============= 弹窗 ============= */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(87,83,78,.3); backdrop-filter: blur(4px);
+}
+.modal {
+  background: #fff; border: 1px solid #fbcfe8; border-radius: 28px;
+  box-shadow: var(--shadow-xl);
+  padding: 32px; min-width: 320px; max-width: 460px; text-align: center;
+}
+.modal h3 { margin: 0 0 12px; font-size: 22px; font-weight: 700; }
+.modal p { color: var(--ink-soft); margin: 0 0 20px; }
+.modal-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ============= Topbar ============= */
+.topbar {
+  height: 80px;
+  max-width: 960px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand {
+  display: flex; align-items: center; gap: 12px;
+  color: inherit; text-decoration: none; font-weight: 700; font-size: 20px;
+}
+.brand-mark {
+  display: grid; place-items: center;
+  width: 48px; height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--pink); color: #fff; font-weight: 700; font-size: 20px;
+  box-shadow: var(--shadow-soft);
+  transition: transform .2s var(--ease-bounce);
+}
+.brand:hover .brand-mark { transform: scale(1.08) rotate(6deg); }
+.brand small { display: block; font-size: 11px; font-weight: 500; color: var(--ink-soft); line-height: 1.2; }
+
+.topbar nav { display: flex; gap: 8px; }
+.topbar nav a {
+  color: var(--ink-soft); text-decoration: none; font-size: 15px; font-weight: 700;
+  letter-spacing: .02em;
+  padding: 8px 16px; border-radius: 999px;
+  transition: all .2s var(--ease-bounce);
+}
+.topbar nav a:hover { color: var(--pink-deep); background: rgba(249,168,212,0.12); }
+.topbar nav a.router-link-active {
+  color: #fff;
+  background: var(--pink);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ============= Footer ============= */
+.app-footer {
+  text-align: center; padding: 32px 20px;
+  color: var(--ink-soft); font-size: 12px;
+  border-top: 1px solid #fce7f3;
+  max-width: 960px; margin: 0 auto;
+}
+.app-footer span { color: var(--pink-deep); margin: 0 5px; }
+
+/* ============= 响应式 ============= */
+@media (max-width: 720px) {
+  .topbar { padding: 0 14px; height: 64px; }
+  .topbar nav { gap: 6px; }
+  .topbar nav a { font-size: 13px; padding: 6px 10px; }
+  .brand { font-size: 16px; }
+  .brand-mark { width: 40px; height: 40px; font-size: 17px; }
+  .page { padding: 20px 14px 64px; }
+  .page-title { font-size: 22px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .topbar nav a { font-size: 11px; }
+  .brand { font-size: 14px; }
+}
+
+/* 动画 */
+@keyframes popIn {
+  0% { transform: scale(.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop { animation: popIn .25s var(--ease-bounce); }

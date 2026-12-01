@@ -1,0 +1,5 @@
+USE eatwhat;
+ALTER TABLE `user`
+    MODIFY COLUMN avatar MEDIUMTEXT NULL;
+ALTER TABLE check_in
+    ADD COLUMN deleted TINYINT NOT NULL DEFAULT 0 AFTER is_rewarded;
