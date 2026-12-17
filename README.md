@@ -1,10 +1,10 @@
 # 个人作品集 · Portfolio
 
-这里收录了我的三个个人项目，覆盖 **前端单页应用**、**前后端分离的全栈系统** 和 **Java SE 桌面/控制台应用** 三种不同形态，用来展示我在 Vue 3、Spring Boot、JDBC/MySQL 方面的实践。
+这里收录了我的三个个人项目，覆盖 **前后端分离的全栈系统** 和 **Java SE 控制台应用** 两种形态，用来展示我在 Vue 3、Spring Boot、MyBatis-Plus、JDBC/MySQL 方面的实践。
 
 | 项目 | 形态 | 技术栈 | 一句话介绍 |
 | --- | --- | --- | --- |
-| [体检预约前端 · tijian1](./projects/tijian1) | 前端 SPA | Vue 3 · Vite · Element Plus · Vue Router | 面向体检/就医场景的移动端页面应用，含预约下单与报告查询完整流程 |
+| [慢病管理平台 · CDM](./projects/CDM) | 前后端分离全栈 | Spring Boot 4 · MyBatis-Plus · MySQL · Vue 3 · Element Plus · ECharts | 面向基层慢病管理场景的居民健康管理平台，含体征监测预警、健康报告、趋势分析、干预随访与转诊协同 |
 | [食刻校园 · eatwhat](./projects/eatwhat) | 前后端分离全栈 | Spring Boot 3 · MyBatis · MySQL · Vue 3 · Docker | 校园美食转盘点单与积分商城平台，含用户端与管理后台 |
 | [养老中心管理系统 · OldCenter](./projects/OldCenter) | Java SE 应用 | Java · JDBC · MySQL · 三层架构 | 养老机构床位、入住、护理、退住等业务流程的控制台管理系统 |
 
@@ -15,7 +15,7 @@
 ```
 Portfolio/
 ├── projects/
-│   ├── tijian1/       # 体检预约前端（Vue 3 + Vite）
+│   ├── CDM/           # 慢病管理平台（Spring Boot 后端 + Vue 3 前端 + MySQL 脚本）
 │   ├── eatwhat/       # 食刻校园（Spring Boot 后端 + Vue 3 前端）
 │   └── OldCenter/     # 养老中心管理系统（Java SE + JDBC + MySQL）
 ├── .gitignore
@@ -27,33 +27,45 @@ Portfolio/
 
 ---
 
-## 1. 体检预约前端 · tijian1
+## 1. 慢病管理平台 · CDM
 
-移动端风格的体检/就医页面应用，使用 Vue 3 + Vite 构建，UI 基于 Element Plus，路由由 Vue Router 的嵌套路由组织（`/home` 下挂载子页面，另有 `/login`、`/reg` 独立页）。
+面向社区卫生/基层医疗卫生机构的「东软居民健康管理慢病干预平台」，前后端分离实现：后端 Spring Boot + MyBatis-Plus 提供 REST 接口，前端 Vue 3 + Element Plus + ECharts 构建管理端界面，MySQL 8 持久化 14 张业务表。
 
-**已实现页面**
+**后端**（`projects/CDM/metrics-pro`）
 
-- 登录 / 注册
-- 首页：金刚区入口、推荐医生、健康报告入口
-- 医院列表、体检套餐列表
-- 预约流程：选择套餐 → 选择日期 → 确认订单 → 预约结果
-- 预约记录、体检报告列表与报告详情
-- 个人中心
+- Spring Boot 4.2.0 / JDK 17，MyBatis-Plus 3.5.18，MySQL 8，默认监听 `8080`
+- 接口分组：`/workbench`（工作台、待办、预警处置）、`/residents`（居民档案、疾病史、用药、生活方式、随访、变更记录）、`/bodyMetrics`（体征、趋势、评估）、`/reports`（健康报告与报告项校对）、`/intervention`（干预计划、随访任务、依从性）、`/referral`（转诊单、会诊、统计）
+- 数据库连接支持环境变量覆盖（`DB_USERNAME`、`DB_PASSWORD`、`DB_URL`），真实凭据不落库
+- 数据库脚本 `cdm.sql` 包含建表语句与演示数据
 
-**要点**
+**前端**（`projects/CDM/vue-CDM`）
 
-- 统一布局组件（`Header.vue` / `Footer.vue` / `Menu.vue`）复用，页面切换只替换内容区
-- 图片资源按业务分组放在 `src/img`，构建产物由 Vite 处理
-- 通过 `@` 别名映射 `src` 目录，路由使用懒加载分包
+- Vue 3 + Vite + Vue Router + Element Plus + ECharts + axios
+- 登录页 + 工作台：待办任务、重点居民、待处置预警
+- 我的居民：居民档案与编辑、健康画像、病史/用药/生活方式
+- 体征监测：体征录入、血压趋势图、三级预警处置
+- 健康报告：报告列表、结构化提取校对、报告原件
+- 趋势分析：健康指标趋势、随访事件、月度达标率
+- 干预服务：干预计划与方案调整、随访任务、依从性、新建随访
+- 转诊协同：转诊申请、转诊单详情、会诊记录、转诊统计
+- 统计报表：区域慢病管理驾驶舱（病种构成、分层分布、机构排名等）
 
 ```bash
-cd projects/tijian1
+# 1. 导入数据库
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS cdm DEFAULT CHARACTER SET utf8mb4;"
+mysql -u root -p cdm < projects/CDM/cdm.sql
+
+# 2. 启动后端（默认 http://localhost:8080）
+cd projects/CDM/metrics-pro
+./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
+
+# 3. 启动前端
+cd projects/CDM/vue-CDM
 npm install
-npm run dev       # 开发
-npm run build     # 打包
+npm run dev
 ```
 
-> 当前为纯前端实现，页面数据以本地静态数据为主；接入后端时替换 `src/page` 中的数据来源即可。
+> 前端接口地址目前硬编码为 `http://localhost:8080`，部署到其他地址时需同步修改各页面中的 `BASE_URL`；详细说明见 [`projects/CDM/README.md`](./projects/CDM/README.md)。
 
 ---
 

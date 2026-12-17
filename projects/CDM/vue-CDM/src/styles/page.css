@@ -1,0 +1,166 @@
+/* 全局页面样式：与已有页面（体征监测）保持一致的卡片与标题风格 */
+.page-shell {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 18px 20px 26px;
+  background: #f5f6f8;
+  color: #1f2937;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.page-title .dot {
+  margin: 0 4px;
+  color: #c0c6d1;
+}
+
+.page-sub {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #8a94a6;
+}
+
+.box-card {
+  border: 1px solid #eef1f5;
+  border-radius: 10px;
+}
+
+.box-card .el-card__header {
+  padding: 12px 18px;
+  border-bottom: 1px solid #f1f3f7;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.box-card .el-card__body {
+  padding: 16px 18px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-extra {
+  font-size: 12px;
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+.mt16 {
+  margin-top: 16px;
+}
+
+.muted {
+  color: #9ca3af;
+}
+
+/* 状态小标签：红/黄/绿 + 文字，满足“不单靠颜色区分”的要求 */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 18px;
+  background: #f2f4f7;
+  color: #6b7280;
+}
+
+.chip.is-red {
+  background: #fdecec;
+  color: #e5484d;
+}
+
+.chip.is-yellow {
+  background: #fdf5e6;
+  color: #d48806;
+}
+
+.chip.is-green {
+  background: #eaf6ee;
+  color: #2fa84f;
+}
+
+.chip.is-blue {
+  background: #eef1fd;
+  color: #3b5bdb;
+}
+
+/* 键值行 */
+.kv-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 13px;
+  border-bottom: 1px dashed #f2f4f7;
+}
+
+.kv-row:last-child {
+  border-bottom: none;
+}
+
+.kv-row .k {
+  color: #6b7280;
+}
+
+.kv-row .v {
+  color: #1f2937;
+  font-weight: 500;
+}
+
+/* 时间轴 */
+.tl-item {
+  position: relative;
+  padding: 0 0 14px 16px;
+  font-size: 13px;
+}
+
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3b5bdb;
+}
+
+.tl-item::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 14px;
+  bottom: 0;
+  width: 1px;
+  background: #eef1f5;
+}
+
+.tl-item:last-child::after {
+  display: none;
+}
+
+.tl-time {
+  color: #9ca3af;
+  font-size: 12px;
+  margin-right: 8px;
+}
